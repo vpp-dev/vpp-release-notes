@@ -40,16 +40,18 @@ Andrew Yourtchenko ayourtch@gmail.com or @ayourtch on twitter
 
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 856 commits since the previous release, including 433 fixes.
+More than 903 commits since the previous release, including 458 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Sat Nov 28 08:52:34 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Mon Nov 30 09:47:53 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
 ## Features
 
+- IAVF Device driver
+  - Configurable rss hash fields ([4f725e930](https://github.com/fdio/vpp/commit/4f725e930))
 - IBVERBS Device driver
   - Add generic ibverbs device driver ([47fa204b4](https://github.com/fdio/vpp/commit/47fa204b4))
 - IGE Device driver
@@ -58,11 +60,13 @@ HIGHLIGHTS-PLACEHOLDER
   - Add rx interrupt mode ([7a6f9dfd6](https://github.com/fdio/vpp/commit/7a6f9dfd6))
   - Add rss ([69fa80e9f](https://github.com/fdio/vpp/commit/69fa80e9f))
   - Add tcp segmentation offload ([2f94b0ac8](https://github.com/fdio/vpp/commit/2f94b0ac8))
+  - Configurable rss hash fields ([5e02ba132](https://github.com/fdio/vpp/commit/5e02ba132))
 - Infrastructure Library
   - Add coherent physmem allocation ([f47fd843e](https://github.com/fdio/vpp/commit/f47fd843e))
   - Add styled\_text ([54661d7f6](https://github.com/fdio/vpp/commit/54661d7f6))
 - Intel E8xx (ice) device driver
   - Add Intel E8xx native driver ([1a7edff22](https://github.com/fdio/vpp/commit/1a7edff22))
+  - Configurable rss hash fields ([1456e722e](https://github.com/fdio/vpp/commit/1456e722e))
 - Intel QuickAssist (qat) crypto device driver
   - Add Intel QuickAssist crypto driver ([cbe944815](https://github.com/fdio/vpp/commit/cbe944815))
 - MLX5 Device driver
@@ -73,6 +77,7 @@ HIGHLIGHTS-PLACEHOLDER
   - Add rx interrupt mode ([311b4f5d7](https://github.com/fdio/vpp/commit/311b4f5d7))
   - Add runtime rss configuration ([113717d2a](https://github.com/fdio/vpp/commit/113717d2a))
   - Add tcp segmentation offload ([79a495adc](https://github.com/fdio/vpp/commit/79a495adc))
+  - Configurable rss hash fields ([d3ba2535c](https://github.com/fdio/vpp/commit/d3ba2535c))
 - Marvell Octeon device drivers
   - Add RX interrupt mode ([226cadfaf](https://github.com/fdio/vpp/commit/226cadfaf))
 - Plugins
@@ -82,6 +87,8 @@ HIGHLIGHTS-PLACEHOLDER
     - Time out idle tcp pairs ([cb7f8cefd](https://github.com/fdio/vpp/commit/cb7f8cefd))
   - Network Delay Simulator
     - Add reproducible variable-rate simulation ([977949112](https://github.com/fdio/vpp/commit/977949112))
+  - RDMA (ibverb) driver
+    - Configurable rss hash fields ([d2518f42e](https://github.com/fdio/vpp/commit/d2518f42e))
   - SPDK NVMe/TCP Target
     - Add in-process NVMe/TCP target plugin ([03b2171cf](https://github.com/fdio/vpp/commit/03b2171cf))
   - Ssh plugin
@@ -107,6 +114,7 @@ HIGHLIGHTS-PLACEHOLDER
   - Add timestamps to log output ([75299e8a3](https://github.com/fdio/vpp/commit/75299e8a3))
 - Virtio PCI Ethernet device driver
   - Add native virtio PCI driver ([b9bc80ff6](https://github.com/fdio/vpp/commit/b9bc80ff6))
+  - Configurable rss hash fields ([fa0198821](https://github.com/fdio/vpp/commit/fa0198821))
 
 ## Known issues
 
@@ -717,6 +725,7 @@ please collaborate with the feature maintainer on their productization.
 
 | @c src/plugins/nat/pnat/pnat.api ||
 | ------- | ------- |
+| [fbcea673e](https://github.com/fdio/vpp/commit/fbcea673e) | nat: declare the PNAT mask as an enum of flags |
 | [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
 
 | @c src/plugins/nat/nat44-ed/nat44_ed.api ||
