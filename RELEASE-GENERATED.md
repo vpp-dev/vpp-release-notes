@@ -1,15 +1,17 @@
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 903 commits since the previous release, including 458 fixes.
+More than 956 commits since the previous release, including 483 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Mon Nov 30 09:47:53 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Tue Dec  1 17:18:56 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
 ## Features
 
+- Binary API Libraries
+  - Write times of a week as strings ([cf66f49c2](https://github.com/fdio/vpp/commit/cf66f49c2))
 - IAVF Device driver
   - Configurable rss hash fields ([4f725e930](https://github.com/fdio/vpp/commit/4f725e930))
 - IBVERBS Device driver
@@ -40,6 +42,7 @@ HIGHLIGHTS-PLACEHOLDER
   - Configurable rss hash fields ([d3ba2535c](https://github.com/fdio/vpp/commit/d3ba2535c))
 - Marvell Octeon device drivers
   - Add RX interrupt mode ([226cadfaf](https://github.com/fdio/vpp/commit/226cadfaf))
+  - Configurable rss hash fields ([17ba0324d](https://github.com/fdio/vpp/commit/17ba0324d))
 - Plugins
   - Crypto - ipsecmb
     - Upgrade to ipsecmb v3.0.1 ([0069e7e19](https://github.com/fdio/vpp/commit/0069e7e19))
@@ -70,6 +73,8 @@ HIGHLIGHTS-PLACEHOLDER
     - Report duplicate segments with dsack ([84e2d0ad6](https://github.com/fdio/vpp/commit/84e2d0ad6))
   - UDP
     - Add S-BFD port 7784 to the UDP port lists ([480ce8d2f](https://github.com/fdio/vpp/commit/480ce8d2f))
+- VPP Main App
+  - Build binary-api from API descriptors ([2771eb9fa](https://github.com/fdio/vpp/commit/2771eb9fa))
 - Vector Library
   - Add timestamps to log output ([75299e8a3](https://github.com/fdio/vpp/commit/75299e8a3))
 - Virtio PCI Ethernet device driver
@@ -110,6 +115,8 @@ Found 4 api message signature differences
 These messages are still there in the API, but can and probably
 will disappear in the next release.
 
+- memclnt_create
+- memclnt_create_reply
 
 ### In-progress API messages
 
@@ -499,6 +506,8 @@ please collaborate with the feature maintainer on their productization.
 - test_vla5
 - test_vla5_reply
 - test_vla_reply
+- test_week
+- test_week_reply
 - tm_sys_get_capabilities
 - tm_sys_get_capabilities_reply
 - tm_sys_level_get_capabilities
@@ -625,6 +634,8 @@ please collaborate with the feature maintainer on their productization.
 
 | @c src/plugins/mactime/mactime.api ||
 | ------- | ------- |
+| [2771eb9fa](https://github.com/fdio/vpp/commit/2771eb9fa) | vpp: build binary-api from API descriptors |
+| [9310c88eb](https://github.com/fdio/vpp/commit/9310c88eb) | mactime: write the time ranges as strings |
 | [46bd64c96](https://github.com/fdio/vpp/commit/46bd64c96) | mactime: upstream bugfixes |
 
 | @c src/plugins/ikev2/ikev2.api ||
@@ -710,9 +721,17 @@ please collaborate with the feature maintainer on their productization.
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
-| @c src/vlibmemory/vlib.api ||
+| @c src/vlibapi/memclnt.api ||
 | ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+| [32877c914](https://github.com/fdio/vpp/commit/32877c914) | vlib: split vlibmemory between vlib and vlibapi |
+
+| @c src/vat2/test/vat2_test.api ||
+| ------- | ------- |
+| [cf66f49c2](https://github.com/fdio/vpp/commit/cf66f49c2) | api: write times of a week as strings |
+
+| @c src/vlib/api/vlib.api ||
+| ------- | ------- |
+| [32877c914](https://github.com/fdio/vpp/commit/32877c914) | vlib: split vlibmemory between vlib and vlibapi |
 
 | @c src/vnet/ip-neighbor/ip_neighbor.api ||
 | ------- | ------- |
@@ -734,6 +753,10 @@ please collaborate with the feature maintainer on their productization.
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 | [9b852008f](https://github.com/fdio/vpp/commit/9b852008f) | ip6-nd: do not learn our own addresses |
+
+| @c src/vnet/ip/ip_types.api ||
+| ------- | ------- |
+| [80b640f40](https://github.com/fdio/vpp/commit/80b640f40) | api: declare how types are written as strings |
 
 | @c src/vnet/ip/punt.api ||
 | ------- | ------- |
@@ -763,6 +786,10 @@ please collaborate with the feature maintainer on their productization.
 | @c src/vnet/bonding/bond.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/ethernet/ethernet_types.api ||
+| ------- | ------- |
+| [80b640f40](https://github.com/fdio/vpp/commit/80b640f40) | api: declare how types are written as strings |
 
 | @c src/vnet/pg/pg.api ||
 | ------- | ------- |
