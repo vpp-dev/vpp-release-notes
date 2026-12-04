@@ -40,11 +40,11 @@ Andrew Yourtchenko ayourtch@gmail.com or @ayourtch on twitter
 
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1033 commits since the previous release, including 529 fixes.
+More than 1099 commits since the previous release, including 580 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Wed Dec  2 22:39:30 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Fri Dec  4 01:57:36 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -89,6 +89,10 @@ HIGHLIGHTS-PLACEHOLDER
     - Upgrade to ipsecmb v3.0.1 ([0069e7e19](https://github.com/fdio/vpp/commit/0069e7e19))
   - HSI
     - Time out idle tcp pairs ([cb7f8cefd](https://github.com/fdio/vpp/commit/cb7f8cefd))
+  - Internet Key Exchange (IKEv2) Protocol
+    - Add RFC 7427 digital signature authentication ([9ee8e35f9](https://github.com/fdio/vpp/commit/9ee8e35f9))
+  - Load Balancer
+    - Add NAT6\_NOPORT encap type ([dd528ee79](https://github.com/fdio/vpp/commit/dd528ee79))
   - Network Delay Simulator
     - Add reproducible variable-rate simulation ([977949112](https://github.com/fdio/vpp/commit/977949112))
   - RDMA (ibverb) driver
@@ -117,6 +121,7 @@ HIGHLIGHTS-PLACEHOLDER
   - Vhost User Driver
     - Support the reply ack protocol feature ([75c8f7c52](https://github.com/fdio/vpp/commit/75c8f7c52))
     - Support more than 8 memory regions ([704ff279e](https://github.com/fdio/vpp/commit/704ff279e))
+    - Add the in-order feature ([8c62994f4](https://github.com/fdio/vpp/commit/8c62994f4))
 - VPP Main App
   - Build binary-api from API descriptors ([2771eb9fa](https://github.com/fdio/vpp/commit/2771eb9fa))
 - Vector Library
@@ -150,12 +155,14 @@ get_api_msg_json                                             | only in image
 get_api_msg_json_reply                                       | only in image
 get_api_msg_list                                             | only in image
 get_api_msg_list_reply                                       | only in image
+lb_add_del_vip_v3                                            | only in image
+lb_add_del_vip_v3_reply                                      | only in image
 sfdp_kill_session_batch                                      | only in image
 sfdp_kill_session_batch_reply                                | only in image
 sfdp_status                                                  | only in image
 sfdp_status_reply                                            | only in image
 
-Found 8 api message signature differences
+Found 10 api message signature differences
 
 
 ### Newly deprecated API messages
@@ -620,6 +627,178 @@ please collaborate with the feature maintainer on their productization.
 
 ### Patches that changed API definitions
 
+| @c src/plugins/nsim/nsim.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/igmp/igmp.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/ioam/udp-ping/udp_ping.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/ioam/lib-pot/pot.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/lb/lb.api ||
+| ------- | ------- |
+| [dd528ee79](https://github.com/fdio/vpp/commit/dd528ee79) | lb: add NAT6_NOPORT encap type |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/lb/lb_types.api ||
+| ------- | ------- |
+| [dd528ee79](https://github.com/fdio/vpp/commit/dd528ee79) | lb: add NAT6_NOPORT encap type |
+
+| @c src/plugins/policer/policer.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/vhost-user/vhost_user.api ||
+| ------- | ------- |
+| [2f7a00fdb](https://github.com/fdio/vpp/commit/2f7a00fdb) | vhost-user: move the plugin to plugins/vhost-user |
+
+| @c src/plugins/map/map.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/dns/dns.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/l2tp/l2tp.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/lldp/lldp.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/snort/snort.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/srv6-mobile/sr_mobile.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/stn/stn.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/srmpls/sr_mpls.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/tracedump/graph.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/gtpu/gtpu.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/mactime/mactime.api ||
+| ------- | ------- |
+| [2771eb9fa](https://github.com/fdio/vpp/commit/2771eb9fa) | vpp: build binary-api from API descriptors |
+| [9310c88eb](https://github.com/fdio/vpp/commit/9310c88eb) | mactime: write the time ranges as strings |
+| [46bd64c96](https://github.com/fdio/vpp/commit/46bd64c96) | mactime: upstream bugfixes |
+
+| @c src/plugins/bfd/bfd.api ||
+| ------- | ------- |
+| [258bd72bc](https://github.com/fdio/vpp/commit/258bd72bc) | bfd: move to a plugin |
+
+| @c src/plugins/ikev2/ikev2.api ||
+| ------- | ------- |
+| [9ee8e35f9](https://github.com/fdio/vpp/commit/9ee8e35f9) | ikev2: add RFC 7427 digital signature authentication |
+| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
+
+| @c src/plugins/vmxnet3/vmxnet3.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/wireguard/wireguard.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/urpf/urpf.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/l3xc/l3xc.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/lisp/lisp-gpe/lisp_gpe.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/lisp/lisp-cp/lisp.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/lisp/lisp-cp/one.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/linux-cp/lcp.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/abf/abf.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/npol/npol.api ||
+| ------- | ------- |
+| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
+
+| @c src/plugins/nsh/nsh.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/pvti/pvti.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/vrrp/vrrp.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/nat/pnat/pnat.api ||
+| ------- | ------- |
+| [fbcea673e](https://github.com/fdio/vpp/commit/fbcea673e) | nat: declare the PNAT mask as an enum of flags |
+| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
+
+| @c src/plugins/nat/nat44-ed/nat44_ed.api ||
+| ------- | ------- |
+| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/nat/nat64/nat64.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/nat/nat44-ei/nat44_ei.api ||
+| ------- | ------- |
+| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/dhcp/dhcp.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/dhcp/dhcp6_pd_client_cp.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vlibapi/memclnt.api ||
+| ------- | ------- |
+| [7df32af6a](https://github.com/fdio/vpp/commit/7df32af6a) | api: get the API of one request message |
+| [32877c914](https://github.com/fdio/vpp/commit/32877c914) | vlib: split vlibmemory between vlib and vlibapi |
+
 | @c src/vat2/test/vat2_test.api ||
 | ------- | ------- |
 | [cf66f49c2](https://github.com/fdio/vpp/commit/cf66f49c2) | api: write times of a week as strings |
@@ -628,12 +807,7 @@ please collaborate with the feature maintainer on their productization.
 | ------- | ------- |
 | [32877c914](https://github.com/fdio/vpp/commit/32877c914) | vlib: split vlibmemory between vlib and vlibapi |
 
-| @c src/vlibapi/memclnt.api ||
-| ------- | ------- |
-| [7df32af6a](https://github.com/fdio/vpp/commit/7df32af6a) | api: get the API of one request message |
-| [32877c914](https://github.com/fdio/vpp/commit/32877c914) | vlib: split vlibmemory between vlib and vlibapi |
-
-| @c src/vnet/ipfix-export/ipfix_export.api ||
+| @c src/vnet/ip-neighbor/ip_neighbor.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
@@ -641,39 +815,13 @@ please collaborate with the feature maintainer on their productization.
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
-| @c src/vnet/bonding/bond.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/ethernet/ethernet_types.api ||
-| ------- | ------- |
-| [80b640f40](https://github.com/fdio/vpp/commit/80b640f40) | api: declare how types are written as strings |
-
 | @c src/vnet/session/session.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/sfdp/sfdp.api ||
-| ------- | ------- |
-| [7ca90c0c7](https://github.com/fdio/vpp/commit/7ca90c0c7) | sfdp: add sfdp status API |
-| [07f9966f0](https://github.com/fdio/vpp/commit/07f9966f0) | sfdp: add api sfdp_kill_session_batch |
-
-| @c src/vnet/interface.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/classify/classify.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
 | @c src/vnet/l2/l2.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/ipsec/ipsec.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-| [00ecab4b1](https://github.com/fdio/vpp/commit/00ecab4b1) | crypto: make the async path dropless |
 
 | @c src/vnet/ip/ip.api ||
 | ------- | ------- |
@@ -688,7 +836,32 @@ please collaborate with the feature maintainer on their productization.
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
-| @c src/vnet/ip-neighbor/ip_neighbor.api ||
+| @c src/vnet/classify/classify.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/interface.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/ipsec/ipsec.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+| [00ecab4b1](https://github.com/fdio/vpp/commit/00ecab4b1) | crypto: make the async path dropless |
+
+| @c src/vnet/ipfix-export/ipfix_export.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/bonding/bond.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/ethernet/ethernet_types.api ||
+| ------- | ------- |
+| [80b640f40](https://github.com/fdio/vpp/commit/80b640f40) | api: declare how types are written as strings |
+
+| @c src/vnet/pg/pg.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
@@ -696,180 +869,20 @@ please collaborate with the feature maintainer on their productization.
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
-| @c src/vnet/pg/pg.api ||
+| @c src/vnet/tcp/tcp.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/sfdp/sfdp.api ||
+| ------- | ------- |
+| [7ca90c0c7](https://github.com/fdio/vpp/commit/7ca90c0c7) | sfdp: add sfdp status API |
+| [07f9966f0](https://github.com/fdio/vpp/commit/07f9966f0) | sfdp: add api sfdp_kill_session_batch |
 
 | @c src/vnet/srv6/sr.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
-| @c src/vnet/tcp/tcp.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
 | @c src/vnet/mpls/mpls.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/l3xc/l3xc.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/bfd/bfd.api ||
-| ------- | ------- |
-| [258bd72bc](https://github.com/fdio/vpp/commit/258bd72bc) | bfd: move to a plugin |
-
-| @c src/plugins/igmp/igmp.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/vhost-user/vhost_user.api ||
-| ------- | ------- |
-| [2f7a00fdb](https://github.com/fdio/vpp/commit/2f7a00fdb) | vhost-user: move the plugin to plugins/vhost-user |
-
-| @c src/plugins/map/map.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/stn/stn.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/pvti/pvti.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/mactime/mactime.api ||
-| ------- | ------- |
-| [2771eb9fa](https://github.com/fdio/vpp/commit/2771eb9fa) | vpp: build binary-api from API descriptors |
-| [9310c88eb](https://github.com/fdio/vpp/commit/9310c88eb) | mactime: write the time ranges as strings |
-| [46bd64c96](https://github.com/fdio/vpp/commit/46bd64c96) | mactime: upstream bugfixes |
-
-| @c src/plugins/nat/pnat/pnat.api ||
-| ------- | ------- |
-| [fbcea673e](https://github.com/fdio/vpp/commit/fbcea673e) | nat: declare the PNAT mask as an enum of flags |
-| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
-
-| @c src/plugins/nat/nat64/nat64.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/nat/nat44-ei/nat44_ei.api ||
-| ------- | ------- |
-| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/nat/nat44-ed/nat44_ed.api ||
-| ------- | ------- |
-| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/tracedump/graph.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/abf/abf.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/l2tp/l2tp.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/nsim/nsim.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/vmxnet3/vmxnet3.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/lldp/lldp.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/srmpls/sr_mpls.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/policer/policer.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/npol/npol.api ||
-| ------- | ------- |
-| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
-
-| @c src/plugins/lisp/lisp-gpe/lisp_gpe.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/lisp/lisp-cp/lisp.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/lisp/lisp-cp/one.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/ioam/lib-pot/pot.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/ioam/udp-ping/udp_ping.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/lb/lb.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/vrrp/vrrp.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/dns/dns.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/wireguard/wireguard.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/nsh/nsh.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/snort/snort.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/gtpu/gtpu.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/linux-cp/lcp.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/srv6-mobile/sr_mobile.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/dhcp/dhcp.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/dhcp/dhcp6_pd_client_cp.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/ikev2/ikev2.api ||
-| ------- | ------- |
-| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
-
-| @c src/plugins/urpf/urpf.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
