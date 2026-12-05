@@ -1,10 +1,10 @@
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1099 commits since the previous release, including 580 fixes.
+More than 1180 commits since the previous release, including 652 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Fri Dec  4 01:57:36 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Sat Dec  5 08:58:28 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
