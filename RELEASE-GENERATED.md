@@ -1,10 +1,10 @@
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1180 commits since the previous release, including 652 fixes.
+More than 1227 commits since the previous release, including 690 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Sat Dec  5 08:58:28 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Sun Dec  6 08:48:14 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -86,6 +86,7 @@ HIGHLIGHTS-PLACEHOLDER
   - Build binary-api from API descriptors ([2771eb9fa](https://github.com/fdio/vpp/commit/2771eb9fa))
 - Vector Library
   - Add timestamps to log output ([75299e8a3](https://github.com/fdio/vpp/commit/75299e8a3))
+  - Continue cli lines ending with a backslash ([f1e866c2a](https://github.com/fdio/vpp/commit/f1e866c2a))
 - Virtio PCI Ethernet device driver
   - Add native virtio PCI driver ([b9bc80ff6](https://github.com/fdio/vpp/commit/b9bc80ff6))
   - Configurable rss hash fields ([fa0198821](https://github.com/fdio/vpp/commit/fa0198821))
