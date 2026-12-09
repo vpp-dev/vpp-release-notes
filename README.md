@@ -40,11 +40,11 @@ Andrew Yourtchenko ayourtch@gmail.com or @ayourtch on twitter
 
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1320 commits since the previous release, including 723 fixes.
+More than 1365 commits since the previous release, including 747 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Tue Dec  8 11:49:25 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Wed Dec  9 12:39:50 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -55,6 +55,8 @@ HIGHLIGHTS-PLACEHOLDER
 - Binary API Libraries
   - Write times of a week as strings ([cf66f49c2](https://github.com/fdio/vpp/commit/cf66f49c2))
   - Get the API of one request message ([7df32af6a](https://github.com/fdio/vpp/commit/7df32af6a))
+- Clang VPP Plugin
+  - Add and integrate clang AST plugin ([2daf06d2d](https://github.com/fdio/vpp/commit/2daf06d2d))
 - IAVF Device driver
   - Configurable rss hash fields ([4f725e930](https://github.com/fdio/vpp/commit/4f725e930))
 - IBVERBS Device driver
@@ -91,6 +93,8 @@ HIGHLIGHTS-PLACEHOLDER
 - Plugins
   - AF\_XDP driver
     - Allow af\_xdp interfaces in YAML config ([f1ec2f76e](https://github.com/fdio/vpp/commit/f1ec2f76e))
+  - Bidirectional Forwarding Detection (BFD)
+    - Allow bfd section in YAML config ([137ecf2ac](https://github.com/fdio/vpp/commit/137ecf2ac))
   - Crypto - ipsecmb
     - Upgrade to ipsecmb v3.0.1 ([0069e7e19](https://github.com/fdio/vpp/commit/0069e7e19))
   - Crypto - sw\_scheduler
@@ -99,6 +103,8 @@ HIGHLIGHTS-PLACEHOLDER
     - Allow DPDK section in YAML config ([5de93db6e](https://github.com/fdio/vpp/commit/5de93db6e))
   - HSI
     - Time out idle tcp pairs ([cb7f8cefd](https://github.com/fdio/vpp/commit/cb7f8cefd))
+  - IPIP
+    - Allow ipip interfaces in YAML config ([4c872f8be](https://github.com/fdio/vpp/commit/4c872f8be))
   - Internet Key Exchange (IKEv2) Protocol
     - Add RFC 7427 digital signature authentication ([9ee8e35f9](https://github.com/fdio/vpp/commit/9ee8e35f9))
     - Tie a profile to the peers of one table ([3d473efe3](https://github.com/fdio/vpp/commit/3d473efe3))
@@ -107,6 +113,8 @@ HIGHLIGHTS-PLACEHOLDER
     - Add NAT6\_NOPORT encap type ([dd528ee79](https://github.com/fdio/vpp/commit/dd528ee79))
   - Network Delay Simulator
     - Add reproducible variable-rate simulation ([977949112](https://github.com/fdio/vpp/commit/977949112))
+  - OSPF
+    - Add OSPFv2 plugin ([797f1b923](https://github.com/fdio/vpp/commit/797f1b923))
   - RDMA (ibverb) driver
     - Configurable rss hash fields ([d2518f42e](https://github.com/fdio/vpp/commit/d2518f42e))
   - SPDK NVMe/TCP Target
@@ -121,6 +129,8 @@ HIGHLIGHTS-PLACEHOLDER
     - Allow wireguard interfaces in YAML config ([445a07e51](https://github.com/fdio/vpp/commit/445a07e51))
   - Memif device driver
     - Allow memif interfaces in YAML config ([762d50f24](https://github.com/fdio/vpp/commit/762d50f24))
+  - Performance counter
+    - Add AMD Zen core events ([51017cdbc](https://github.com/fdio/vpp/commit/51017cdbc))
   - Pipe device
     - Allow pipe interfaces in YAML config ([9037d8221](https://github.com/fdio/vpp/commit/9037d8221))
   - Snort plugin
