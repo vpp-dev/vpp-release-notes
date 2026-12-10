@@ -1,10 +1,10 @@
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1365 commits since the previous release, including 747 fixes.
+More than 1436 commits since the previous release, including 781 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Wed Dec  9 12:39:50 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Thu Dec 10 15:19:27 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -55,20 +55,35 @@ HIGHLIGHTS-PLACEHOLDER
     - Allow af\_xdp interfaces in YAML config ([f1ec2f76e](https://github.com/fdio/vpp/commit/f1ec2f76e))
   - Bidirectional Forwarding Detection (BFD)
     - Allow bfd section in YAML config ([137ecf2ac](https://github.com/fdio/vpp/commit/137ecf2ac))
+  - Cisco Discovery Protocol
+    - Add YAML config ([0690289e0](https://github.com/fdio/vpp/commit/0690289e0))
+  - Crypto - OpenSSL
+    - Add MD5 hash ([81de4ecfc](https://github.com/fdio/vpp/commit/81de4ecfc))
+    - Add AES-128-CMAC ([6e9300700](https://github.com/fdio/vpp/commit/6e9300700))
   - Crypto - ipsecmb
     - Upgrade to ipsecmb v3.0.1 ([0069e7e19](https://github.com/fdio/vpp/commit/0069e7e19))
+  - Crypto - native
+    - Add AES-128-CMAC ([f0cdd5769](https://github.com/fdio/vpp/commit/f0cdd5769))
   - Crypto - sw\_scheduler
     - Allow its section in YAML config ([9902b8570](https://github.com/fdio/vpp/commit/9902b8570))
+  - DDoS Filter
+    - RFC 8955 FlowSpec filter for volumetric DDoS mitigation ([7a341bcd1](https://github.com/fdio/vpp/commit/7a341bcd1))
   - DPDK
     - Allow DPDK section in YAML config ([5de93db6e](https://github.com/fdio/vpp/commit/5de93db6e))
+  - Echo
+    - Merge udp-echo into echo plugin and add TCP echo ([75c0f1fd0](https://github.com/fdio/vpp/commit/75c0f1fd0))
   - HSI
     - Time out idle tcp pairs ([cb7f8cefd](https://github.com/fdio/vpp/commit/cb7f8cefd))
   - IPIP
     - Allow ipip interfaces in YAML config ([4c872f8be](https://github.com/fdio/vpp/commit/4c872f8be))
+  - IS-IS
+    - Add IS-IS plugin ([121d8f2db](https://github.com/fdio/vpp/commit/121d8f2db))
   - Internet Key Exchange (IKEv2) Protocol
     - Add RFC 7427 digital signature authentication ([9ee8e35f9](https://github.com/fdio/vpp/commit/9ee8e35f9))
     - Tie a profile to the peers of one table ([3d473efe3](https://github.com/fdio/vpp/commit/3d473efe3))
     - Allow ikev2 section in YAML config ([139ee3126](https://github.com/fdio/vpp/commit/139ee3126))
+  - Link Layer Discovery Protocol (LLDP)
+    - Add YAML config ([9a525accc](https://github.com/fdio/vpp/commit/9a525accc))
   - Load Balancer
     - Add NAT6\_NOPORT encap type ([dd528ee79](https://github.com/fdio/vpp/commit/dd528ee79))
   - Network Delay Simulator
@@ -81,12 +96,12 @@ HIGHLIGHTS-PLACEHOLDER
     - Add in-process NVMe/TCP target plugin ([03b2171cf](https://github.com/fdio/vpp/commit/03b2171cf))
   - Soft RSS
     - Allow soft-rss on interfaces in YAML config ([4095b5b95](https://github.com/fdio/vpp/commit/4095b5b95))
-  - UDP Echo
-    - Allow udp-echo section in YAML config ([7fec470dd](https://github.com/fdio/vpp/commit/7fec470dd))
   - VRRP
     - Allow vrrp key on interfaces in YAML config ([e3b525d90](https://github.com/fdio/vpp/commit/e3b525d90))
   - Wireguard
     - Allow wireguard interfaces in YAML config ([445a07e51](https://github.com/fdio/vpp/commit/445a07e51))
+  - Geneve
+    - Add YAML config ([782fc1a8a](https://github.com/fdio/vpp/commit/782fc1a8a))
   - Memif device driver
     - Allow memif interfaces in YAML config ([762d50f24](https://github.com/fdio/vpp/commit/762d50f24))
   - Performance counter
@@ -104,6 +119,7 @@ HIGHLIGHTS-PLACEHOLDER
   - Crypto Infra
     - Add async engines with enqueue and dequeue nodes ([44f7b7682](https://github.com/fdio/vpp/commit/44f7b7682))
     - Allow crypto engines and handlers in YAML config ([2c98e6649](https://github.com/fdio/vpp/commit/2c98e6649))
+    - Add AES-128-CMAC ([eab640c77](https://github.com/fdio/vpp/commit/eab640c77))
   - GRE
     - Allow gre interfaces in YAML config ([17b342ec9](https://github.com/fdio/vpp/commit/17b342ec9))
   - IPSec
@@ -171,28 +187,6 @@ Description of results:
 * _Only in image_: indicates the API is new for this release.
 * _Only in file_: indicates the API has been removed in this release.
 
-Message Name                                                 | Result
--------------------------------------------------------------|------------------
-get_api_msg_json                                             | only in image
-get_api_msg_json_reply                                       | only in image
-get_api_msg_list                                             | only in image
-get_api_msg_list_reply                                       | only in image
-lb_add_del_vip_v3                                            | only in image
-lb_add_del_vip_v3_reply                                      | only in image
-sfdp_get_pre_filter                                          | only in image
-sfdp_get_pre_filter_reply                                    | only in image
-sfdp_kill_session_batch                                      | only in image
-sfdp_kill_session_batch_reply                                | only in image
-sfdp_pre_filter_details                                      | only in image
-sfdp_pre_filter_dump                                         | only in image
-sfdp_set_pre_filter                                          | only in image
-sfdp_set_pre_filter_reply                                    | only in image
-sfdp_set_sp_node_v2                                          | only in image
-sfdp_set_sp_node_v2_reply                                    | only in image
-sfdp_status                                                  | only in image
-sfdp_status_reply                                            | only in image
-
-Found 18 api message signature differences
 
 
 ### Newly deprecated API messages
@@ -712,6 +706,10 @@ please collaborate with the feature maintainer on their productization.
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
+| @c src/plugins/ddos_filter/ddos_filter.api ||
+| ------- | ------- |
+| [7a341bcd1](https://github.com/fdio/vpp/commit/7a341bcd1) | ddos_filter: RFC 8955 FlowSpec filter for volumetric DDoS mitigation |
+
 | @c src/plugins/snort/snort.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
@@ -748,6 +746,7 @@ please collaborate with the feature maintainer on their productization.
 
 | @c src/plugins/ikev2/ikev2.api ||
 | ------- | ------- |
+| [e1778459d](https://github.com/fdio/vpp/commit/e1778459d) | ikev2: retransmit requests and send one at a time |
 | [9ee8e35f9](https://github.com/fdio/vpp/commit/9ee8e35f9) | ikev2: add RFC 7427 digital signature authentication |
 | [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
 
