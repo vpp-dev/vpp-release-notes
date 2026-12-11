@@ -40,11 +40,11 @@ Andrew Yourtchenko ayourtch@gmail.com or @ayourtch on twitter
 
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1436 commits since the previous release, including 781 fixes.
+More than 1491 commits since the previous release, including 805 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Thu Dec 10 15:19:27 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Fri Dec 11 16:19:19 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -95,6 +95,7 @@ HIGHLIGHTS-PLACEHOLDER
     - Allow af\_xdp interfaces in YAML config ([f1ec2f76e](https://github.com/fdio/vpp/commit/f1ec2f76e))
   - Bidirectional Forwarding Detection (BFD)
     - Allow bfd section in YAML config ([137ecf2ac](https://github.com/fdio/vpp/commit/137ecf2ac))
+    - Export sessions to other plugins ([ddc51ba79](https://github.com/fdio/vpp/commit/ddc51ba79))
   - Cisco Discovery Protocol
     - Add YAML config ([0690289e0](https://github.com/fdio/vpp/commit/0690289e0))
   - Crypto - OpenSSL
@@ -146,6 +147,7 @@ HIGHLIGHTS-PLACEHOLDER
     - Allow memif interfaces in YAML config ([762d50f24](https://github.com/fdio/vpp/commit/762d50f24))
   - Performance counter
     - Add AMD Zen core events ([51017cdbc](https://github.com/fdio/vpp/commit/51017cdbc))
+    - Allow perfmon section in YAML config ([092586dfd](https://github.com/fdio/vpp/commit/092586dfd))
   - Pipe device
     - Allow pipe interfaces in YAML config ([9037d8221](https://github.com/fdio/vpp/commit/9037d8221))
   - Snort plugin
@@ -193,6 +195,8 @@ HIGHLIGHTS-PLACEHOLDER
     - Report duplicate segments with dsack ([84e2d0ad6](https://github.com/fdio/vpp/commit/84e2d0ad6))
   - UDP
     - Add S-BFD port 7784 to the UDP port lists ([480ce8d2f](https://github.com/fdio/vpp/commit/480ce8d2f))
+  - VXLAN
+    - Add YAML config ([df01cbdf0](https://github.com/fdio/vpp/commit/df01cbdf0))
   - Vhost User Driver
     - Support the reply ack protocol feature ([75c8f7c52](https://github.com/fdio/vpp/commit/75c8f7c52))
     - Support more than 8 memory regions ([704ff279e](https://github.com/fdio/vpp/commit/704ff279e))
@@ -227,6 +231,48 @@ Description of results:
 * _Only in image_: indicates the API is new for this release.
 * _Only in file_: indicates the API has been removed in this release.
 
+Message Name                                                 | Result
+-------------------------------------------------------------|------------------
+ddos_filter_counters_clear                                   | only in image
+ddos_filter_counters_clear_reply                             | only in image
+ddos_filter_counters_get                                     | only in image
+ddos_filter_counters_get_reply                               | only in image
+ddos_filter_interface_enable_disable                         | only in image
+ddos_filter_interface_enable_disable_reply                   | only in image
+ddos_filter_psample_enable                                   | only in image
+ddos_filter_psample_enable_reply                             | only in image
+ddos_filter_rule_add                                         | only in image
+ddos_filter_rule_add_batch                                   | only in image
+ddos_filter_rule_add_batch_reply                             | only in image
+ddos_filter_rule_add_reply                                   | only in image
+ddos_filter_rule_del_all                                     | only in image
+ddos_filter_rule_del_all_reply                               | only in image
+ddos_filter_rule_del                                         | only in image
+ddos_filter_rule_del_reply                                   | only in image
+ddos_filter_rule_details                                     | only in image
+ddos_filter_rule_dump                                        | only in image
+ddos_filter_rule_stats_set                                   | only in image
+ddos_filter_rule_stats_set_reply                             | only in image
+get_api_msg_json                                             | only in image
+get_api_msg_json_reply                                       | only in image
+get_api_msg_list                                             | only in image
+get_api_msg_list_reply                                       | only in image
+lb_add_del_vip_v3                                            | only in image
+lb_add_del_vip_v3_reply                                      | only in image
+sfdp_get_pre_filter                                          | only in image
+sfdp_get_pre_filter_reply                                    | only in image
+sfdp_kill_session_batch                                      | only in image
+sfdp_kill_session_batch_reply                                | only in image
+sfdp_pre_filter_details                                      | only in image
+sfdp_pre_filter_dump                                         | only in image
+sfdp_set_pre_filter                                          | only in image
+sfdp_set_pre_filter_reply                                    | only in image
+sfdp_set_sp_node_v2                                          | only in image
+sfdp_set_sp_node_v2_reply                                    | only in image
+sfdp_status                                                  | only in image
+sfdp_status_reply                                            | only in image
+
+Found 38 api message signature differences
 
 
 ### Newly deprecated API messages
