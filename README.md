@@ -40,11 +40,11 @@ Andrew Yourtchenko ayourtch@gmail.com or @ayourtch on twitter
 
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1491 commits since the previous release, including 805 fixes.
+More than 1501 commits since the previous release, including 810 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Fri Dec 11 16:19:19 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Sat Dec 12 15:32:27 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -135,6 +135,7 @@ HIGHLIGHTS-PLACEHOLDER
     - Configurable rss hash fields ([d2518f42e](https://github.com/fdio/vpp/commit/d2518f42e))
   - SPDK NVMe/TCP Target
     - Add in-process NVMe/TCP target plugin ([03b2171cf](https://github.com/fdio/vpp/commit/03b2171cf))
+    - Allow explicit nvme pci attach via vfio ([259cbd782](https://github.com/fdio/vpp/commit/259cbd782))
   - Soft RSS
     - Allow soft-rss on interfaces in YAML config ([4095b5b95](https://github.com/fdio/vpp/commit/4095b5b95))
   - VRRP
