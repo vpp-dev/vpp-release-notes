@@ -40,11 +40,11 @@ Andrew Yourtchenko ayourtch@gmail.com or @ayourtch on twitter
 
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1501 commits since the previous release, including 810 fixes.
+More than 1573 commits since the previous release, including 828 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Sat Dec 12 15:32:27 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Sun Dec 13 14:22:03 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -113,6 +113,7 @@ HIGHLIGHTS-PLACEHOLDER
     - Allow DPDK section in YAML config ([5de93db6e](https://github.com/fdio/vpp/commit/5de93db6e))
   - Echo
     - Merge udp-echo into echo plugin and add TCP echo ([75c0f1fd0](https://github.com/fdio/vpp/commit/75c0f1fd0))
+    - Add TCP-AO to the TCP echo ([ea882e6e2](https://github.com/fdio/vpp/commit/ea882e6e2))
   - HSI
     - Time out idle tcp pairs ([cb7f8cefd](https://github.com/fdio/vpp/commit/cb7f8cefd))
   - IPIP
@@ -123,6 +124,9 @@ HIGHLIGHTS-PLACEHOLDER
     - Add RFC 7427 digital signature authentication ([9ee8e35f9](https://github.com/fdio/vpp/commit/9ee8e35f9))
     - Tie a profile to the peers of one table ([3d473efe3](https://github.com/fdio/vpp/commit/3d473efe3))
     - Allow ikev2 section in YAML config ([139ee3126](https://github.com/fdio/vpp/commit/139ee3126))
+    - Rekey the IKE SA from this side ([6e978b3de](https://github.com/fdio/vpp/commit/6e978b3de))
+    - Send the local certificate with signatures ([ef8b39ce5](https://github.com/fdio/vpp/commit/ef8b39ce5))
+    - Verify the peer certificate with a CA ([5e3699497](https://github.com/fdio/vpp/commit/5e3699497))
   - Link Layer Discovery Protocol (LLDP)
     - Add YAML config ([9a525accc](https://github.com/fdio/vpp/commit/9a525accc))
   - Load Balancer
@@ -191,9 +195,12 @@ HIGHLIGHTS-PLACEHOLDER
     - Per-tenant pre-filter for new sessions ([87923a8d7](https://github.com/fdio/vpp/commit/87923a8d7))
   - TAP Drivers
     - Allow tap and tun interfaces in YAML config ([4391709a4](https://github.com/fdio/vpp/commit/4391709a4))
+    - Add vhost-vdpa backend ([46bf7610b](https://github.com/fdio/vpp/commit/46bf7610b))
   - TCP
     - Add cubic hystart++ support RFC 9406 ([243b86ffb](https://github.com/fdio/vpp/commit/243b86ffb))
     - Report duplicate segments with dsack ([84e2d0ad6](https://github.com/fdio/vpp/commit/84e2d0ad6))
+    - Add TCP-AO, TCP-MD5 and GTSM ([865f16555](https://github.com/fdio/vpp/commit/865f16555))
+    - Set the DSCP of connections ([d92887cf5](https://github.com/fdio/vpp/commit/d92887cf5))
   - UDP
     - Add S-BFD port 7784 to the UDP port lists ([480ce8d2f](https://github.com/fdio/vpp/commit/480ce8d2f))
   - VXLAN
@@ -258,6 +265,14 @@ get_api_msg_json                                             | only in image
 get_api_msg_json_reply                                       | only in image
 get_api_msg_list                                             | only in image
 get_api_msg_list_reply                                       | only in image
+ikev2_initiate_rekey_ike_sa                                  | only in image
+ikev2_initiate_rekey_ike_sa_reply                            | only in image
+ikev2_profile_set_auth_ca                                    | only in image
+ikev2_profile_set_auth_ca_reply                              | only in image
+ikev2_set_ike_sa_lifetime                                    | only in image
+ikev2_set_ike_sa_lifetime_reply                              | only in image
+ikev2_set_local_cert                                         | only in image
+ikev2_set_local_cert_reply                                   | only in image
 lb_add_del_vip_v3                                            | only in image
 lb_add_del_vip_v3_reply                                      | only in image
 sfdp_get_pre_filter                                          | only in image
@@ -273,7 +288,7 @@ sfdp_set_sp_node_v2_reply                                    | only in image
 sfdp_status                                                  | only in image
 sfdp_status_reply                                            | only in image
 
-Found 38 api message signature differences
+Found 46 api message signature differences
 
 
 ### Newly deprecated API messages
@@ -401,6 +416,8 @@ please collaborate with the feature maintainer on their productization.
 - ikev2_initiate_del_ike_sa_reply
 - ikev2_initiate_rekey_child_sa
 - ikev2_initiate_rekey_child_sa_reply
+- ikev2_initiate_rekey_ike_sa
+- ikev2_initiate_rekey_ike_sa_reply
 - ikev2_initiate_sa_init
 - ikev2_initiate_sa_init_reply
 - ikev2_nonce_get
@@ -412,6 +429,8 @@ please collaborate with the feature maintainer on their productization.
 - ikev2_profile_disable_natt_reply
 - ikev2_profile_dump
 - ikev2_profile_set_auth
+- ikev2_profile_set_auth_ca
+- ikev2_profile_set_auth_ca_reply
 - ikev2_profile_set_auth_reply
 - ikev2_profile_set_id
 - ikev2_profile_set_id_reply
@@ -427,8 +446,12 @@ please collaborate with the feature maintainer on their productization.
 - ikev2_sa_v3_dump
 - ikev2_set_esp_transforms
 - ikev2_set_esp_transforms_reply
+- ikev2_set_ike_sa_lifetime
+- ikev2_set_ike_sa_lifetime_reply
 - ikev2_set_ike_transforms
 - ikev2_set_ike_transforms_reply
+- ikev2_set_local_cert
+- ikev2_set_local_cert_reply
 - ikev2_set_local_key
 - ikev2_set_local_key_reply
 - ikev2_set_responder
@@ -833,6 +856,10 @@ please collaborate with the feature maintainer on their productization.
 
 | @c src/plugins/ikev2/ikev2.api ||
 | ------- | ------- |
+| [5e3699497](https://github.com/fdio/vpp/commit/5e3699497) | ikev2: verify the peer certificate with a CA |
+| [ef8b39ce5](https://github.com/fdio/vpp/commit/ef8b39ce5) | ikev2: send the local certificate with signatures |
+| [6e978b3de](https://github.com/fdio/vpp/commit/6e978b3de) | ikev2: rekey the IKE SA from this side |
+| [f447270ea](https://github.com/fdio/vpp/commit/f447270ea) | ikev2: define the node counters in C |
 | [e1778459d](https://github.com/fdio/vpp/commit/e1778459d) | ikev2: retransmit requests and send one at a time |
 | [9ee8e35f9](https://github.com/fdio/vpp/commit/9ee8e35f9) | ikev2: add RFC 7427 digital signature authentication |
 | [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
