@@ -40,11 +40,11 @@ Andrew Yourtchenko ayourtch@gmail.com or @ayourtch on twitter
 
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1681 commits since the previous release, including 869 fixes.
+More than 1702 commits since the previous release, including 875 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Tue Dec 15 20:15:30 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Wed Dec 16 12:18:54 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
