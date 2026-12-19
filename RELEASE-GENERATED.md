@@ -1,10 +1,10 @@
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1738 commits since the previous release, including 894 fixes.
+More than 1761 commits since the previous release, including 905 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Fri Dec 18 06:30:04 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Sat Dec 19 06:07:01 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -115,6 +115,8 @@ HIGHLIGHTS-PLACEHOLDER
     - Allow explicit nvme pci attach via vfio ([259cbd782](https://github.com/fdio/vpp/commit/259cbd782))
   - Soft RSS
     - Allow soft-rss on interfaces in YAML config ([4095b5b95](https://github.com/fdio/vpp/commit/4095b5b95))
+  - VPP Perf
+    - Add linux socket client and server ([7bbec3c69](https://github.com/fdio/vpp/commit/7bbec3c69))
   - VRRP
     - Allow vrrp key on interfaces in YAML config ([e3b525d90](https://github.com/fdio/vpp/commit/e3b525d90))
   - Wireguard
@@ -753,6 +755,7 @@ please collaborate with the feature maintainer on their productization.
 
 | @c src/plugins/linux-cp/lcp.api ||
 | ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
 | @c src/plugins/dns/dns.api ||
@@ -840,6 +843,7 @@ please collaborate with the feature maintainer on their productization.
 
 | @c src/plugins/nat/pnat/pnat.api ||
 | ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 | [fbcea673e](https://github.com/fdio/vpp/commit/fbcea673e) | nat: declare the PNAT mask as an enum of flags |
 | [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
 
@@ -862,6 +866,10 @@ please collaborate with the feature maintainer on their productization.
 | @c src/plugins/l3xc/l3xc.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/npt66/npt66.api ||
+| ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 
 | @c src/plugins/igmp/igmp.api ||
 | ------- | ------- |
@@ -912,10 +920,12 @@ please collaborate with the feature maintainer on their productization.
 
 | @c src/plugins/map/map.api ||
 | ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
 | @c src/plugins/bfd/bfd.api ||
 | ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 | [258bd72bc](https://github.com/fdio/vpp/commit/258bd72bc) | bfd: move to a plugin |
 
 | @c src/plugins/vhost-user/vhost_user.api ||
@@ -925,6 +935,10 @@ please collaborate with the feature maintainer on their productization.
 | @c src/plugins/vrrp/vrrp.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/mss_clamp/mss_clamp.api ||
+| ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 
 | @c src/plugins/mactime/mactime.api ||
 | ------- | ------- |
@@ -946,6 +960,7 @@ please collaborate with the feature maintainer on their productization.
 
 | @c src/vnet/ipsec/ipsec.api ||
 | ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 | [00ecab4b1](https://github.com/fdio/vpp/commit/00ecab4b1) | crypto: make the async path dropless |
 
@@ -959,6 +974,7 @@ please collaborate with the feature maintainer on their productization.
 
 | @c src/vnet/mpls/mpls.api ||
 | ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
 | @c src/vnet/pg/pg.api ||
@@ -967,6 +983,7 @@ please collaborate with the feature maintainer on their productization.
 
 | @c src/vnet/ip/ip.api ||
 | ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 | [9b852008f](https://github.com/fdio/vpp/commit/9b852008f) | ip6-nd: do not learn our own addresses |
 
@@ -1012,12 +1029,17 @@ please collaborate with the feature maintainer on their productization.
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
+| @c src/vnet/arp/arp.api ||
+| ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
+
 | @c src/vnet/bier/bier.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
 | @c src/vnet/ip-neighbor/ip_neighbor.api ||
 | ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
 
