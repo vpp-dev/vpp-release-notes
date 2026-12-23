@@ -1,10 +1,10 @@
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1803 commits since the previous release, including 923 fixes.
+More than 1820 commits since the previous release, including 926 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Tue Dec 22 07:29:37 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Wed Dec 23 07:09:57 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -33,6 +33,7 @@ HIGHLIGHTS-PLACEHOLDER
   - Add styled\_text ([54661d7f6](https://github.com/fdio/vpp/commit/54661d7f6))
   - Add a strict YAML parser ([3599c897e](https://github.com/fdio/vpp/commit/3599c897e))
   - Add config schema ([02210c4d6](https://github.com/fdio/vpp/commit/02210c4d6))
+  - Share the event log with other processes ([12169c45b](https://github.com/fdio/vpp/commit/12169c45b))
 - Intel E8xx (ice) device driver
   - Add Intel E8xx native driver ([1a7edff22](https://github.com/fdio/vpp/commit/1a7edff22))
   - Configurable rss hash fields ([1456e722e](https://github.com/fdio/vpp/commit/1456e722e))
@@ -193,6 +194,7 @@ HIGHLIGHTS-PLACEHOLDER
   - Add timestamps to log output ([75299e8a3](https://github.com/fdio/vpp/commit/75299e8a3))
   - Continue cli lines ending with a backslash ([f1e866c2a](https://github.com/fdio/vpp/commit/f1e866c2a))
   - Add YAML startup config ([93f6fc4ef](https://github.com/fdio/vpp/commit/93f6fc4ef))
+  - Add a socket which shares the event log ([6ace631db](https://github.com/fdio/vpp/commit/6ace631db))
 - Virtio PCI Ethernet device driver
   - Add native virtio PCI driver ([b9bc80ff6](https://github.com/fdio/vpp/commit/b9bc80ff6))
   - Configurable rss hash fields ([fa0198821](https://github.com/fdio/vpp/commit/fa0198821))
@@ -252,6 +254,16 @@ ikev2_set_local_cert                                         | only in image
 ikev2_set_local_cert_reply                                   | only in image
 lb_add_del_vip_v3                                            | only in image
 lb_add_del_vip_v3_reply                                      | only in image
+selog_event_type_details                                     | only in file
+selog_event_type_dump                                        | only in file
+selog_event_type_string_details                              | only in file
+selog_event_type_string_dump                                 | only in file
+selog_get_shm                                                | only in file
+selog_get_shm_reply                                          | only in file
+selog_get_string_table                                       | only in file
+selog_get_string_table_reply                                 | only in file
+selog_track_details                                          | only in file
+selog_track_dump                                             | only in file
 sfdp_get_pre_filter                                          | only in image
 sfdp_get_pre_filter_reply                                    | only in image
 sfdp_kill_session_batch                                      | only in image
@@ -265,7 +277,7 @@ sfdp_set_sp_node_v2_reply                                    | only in image
 sfdp_status                                                  | only in image
 sfdp_status_reply                                            | only in image
 
-Found 46 api message signature differences
+Found 56 api message signature differences
 
 
 ### Newly deprecated API messages
@@ -582,16 +594,6 @@ please collaborate with the feature maintainer on their productization.
 - pvti_interface_dump
 - sample_macswap_enable_disable
 - sample_macswap_enable_disable_reply
-- selog_event_type_details
-- selog_event_type_dump
-- selog_event_type_string_details
-- selog_event_type_string_dump
-- selog_get_shm
-- selog_get_shm_reply
-- selog_get_string_table
-- selog_get_string_table_reply
-- selog_track_details
-- selog_track_dump
 - set_ip_flow_hash_v3
 - set_ip_flow_hash_v3_reply
 - sfdp_gateway_geneve_input_enable_disable
