@@ -40,11 +40,11 @@ Andrew Yourtchenko ayourtch@gmail.com or @ayourtch on twitter
 
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1828 commits since the previous release, including 929 fixes.
+More than 1845 commits since the previous release, including 935 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Fri Dec 25 07:38:12 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Sat Dec 26 07:12:47 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -169,6 +169,7 @@ HIGHLIGHTS-PLACEHOLDER
   - Performance counter
     - Add AMD Zen core events ([51017cdbc](https://github.com/fdio/vpp/commit/51017cdbc))
     - Allow perfmon section in YAML config ([092586dfd](https://github.com/fdio/vpp/commit/092586dfd))
+    - Add intel cache-data bundle ([4bea7a9e2](https://github.com/fdio/vpp/commit/4bea7a9e2))
   - Pipe device
     - Allow pipe interfaces in YAML config ([9037d8221](https://github.com/fdio/vpp/commit/9037d8221))
   - Snort plugin
@@ -782,173 +783,25 @@ please collaborate with the feature maintainer on their productization.
 
 ### Patches that changed API definitions
 
+| @c src/vlibapi/memclnt.api ||
+| ------- | ------- |
+| [7df32af6a](https://github.com/fdio/vpp/commit/7df32af6a) | api: get the API of one request message |
+| [32877c914](https://github.com/fdio/vpp/commit/32877c914) | vlib: split vlibmemory between vlib and vlibapi |
+
+| @c src/vat2/test/vat2_test.api ||
+| ------- | ------- |
+| [cf66f49c2](https://github.com/fdio/vpp/commit/cf66f49c2) | api: write times of a week as strings |
+
 | @c src/vlib/api/vlib.api ||
 | ------- | ------- |
 | [32877c914](https://github.com/fdio/vpp/commit/32877c914) | vlib: split vlibmemory between vlib and vlibapi |
 
-| @c src/vnet/ip-neighbor/ip_neighbor.api ||
+| @c src/plugins/linux-cp/lcp.api ||
 | ------- | ------- |
 | [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
-| @c src/vnet/srv6/sr.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/classify/classify.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/interface.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/qos/qos.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/sfdp/sfdp_types.api ||
-| ------- | ------- |
-| [87923a8d7](https://github.com/fdio/vpp/commit/87923a8d7) | sfdp: per-tenant pre-filter for new sessions |
-
-| @c src/vnet/sfdp/sfdp.api ||
-| ------- | ------- |
-| [87923a8d7](https://github.com/fdio/vpp/commit/87923a8d7) | sfdp: per-tenant pre-filter for new sessions |
-| [7ca90c0c7](https://github.com/fdio/vpp/commit/7ca90c0c7) | sfdp: add sfdp status API |
-| [07f9966f0](https://github.com/fdio/vpp/commit/07f9966f0) | sfdp: add api sfdp_kill_session_batch |
-
-| @c src/vnet/bonding/bond.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/pg/pg.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/ipsec/ipsec.api ||
-| ------- | ------- |
-| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-| [00ecab4b1](https://github.com/fdio/vpp/commit/00ecab4b1) | crypto: make the async path dropless |
-
-| @c src/vnet/session/session.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/ip/ip.api ||
-| ------- | ------- |
-| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-| [9b852008f](https://github.com/fdio/vpp/commit/9b852008f) | ip6-nd: do not learn our own addresses |
-
-| @c src/vnet/ip/punt.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/ip/ip_types.api ||
-| ------- | ------- |
-| [80b640f40](https://github.com/fdio/vpp/commit/80b640f40) | api: declare how types are written as strings |
-
-| @c src/vnet/ipfix-export/ipfix_export.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/arp/arp.api ||
-| ------- | ------- |
-| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
-
-| @c src/vnet/bier/bier.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/ethernet/ethernet_types.api ||
-| ------- | ------- |
-| [80b640f40](https://github.com/fdio/vpp/commit/80b640f40) | api: declare how types are written as strings |
-
-| @c src/vnet/tcp/tcp.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/l2/l2.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/vnet/mpls/mpls.api ||
-| ------- | ------- |
-| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/mss_clamp/mss_clamp.api ||
-| ------- | ------- |
-| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
-
-| @c src/plugins/nsh/nsh.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/srv6-mobile/sr_mobile.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/npt66/npt66.api ||
-| ------- | ------- |
-| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
-
-| @c src/plugins/ddos_filter/ddos_filter.api ||
-| ------- | ------- |
-| [7a341bcd1](https://github.com/fdio/vpp/commit/7a341bcd1) | ddos_filter: RFC 8955 FlowSpec filter for volumetric DDoS mitigation |
-
-| @c src/plugins/policer/policer.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/vrrp/vrrp.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/p2p-eth/p2p_ethernet.api ||
-| ------- | ------- |
-| [01fb5539f](https://github.com/fdio/vpp/commit/01fb5539f) | p2p-eth: move p2p ethernet to a plugin |
-
-| @c src/plugins/nsim/nsim.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/snort/snort.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/srmpls/sr_mpls.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/pvti/pvti.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/abf/abf.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/urpf/urpf.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/mactime/mactime.api ||
-| ------- | ------- |
-| [2771eb9fa](https://github.com/fdio/vpp/commit/2771eb9fa) | vpp: build binary-api from API descriptors |
-| [9310c88eb](https://github.com/fdio/vpp/commit/9310c88eb) | mactime: write the time ranges as strings |
-| [46bd64c96](https://github.com/fdio/vpp/commit/46bd64c96) | mactime: upstream bugfixes |
-
-| @c src/plugins/npol/npol.api ||
-| ------- | ------- |
-| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
-
-| @c src/plugins/lldp/lldp.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/l3xc/l3xc.api ||
+| @c src/plugins/dns/dns.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
@@ -960,21 +813,7 @@ please collaborate with the feature maintainer on their productization.
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
-| @c src/plugins/linux-cp/lcp.api ||
-| ------- | ------- |
-| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/dns/dns.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/igmp/igmp.api ||
-| ------- | ------- |
-| [d232d49b1](https://github.com/fdio/vpp/commit/d232d49b1) | igmp: default igmp_dump to all interfaces |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/lisp/lisp-gpe/lisp_gpe.api ||
+| @c src/plugins/lisp/lisp-cp/lisp.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
@@ -982,7 +821,15 @@ please collaborate with the feature maintainer on their productization.
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
-| @c src/plugins/lisp/lisp-cp/lisp.api ||
+| @c src/plugins/lisp/lisp-gpe/lisp_gpe.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/abf/abf.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/nsh/nsh.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
@@ -990,9 +837,99 @@ please collaborate with the feature maintainer on their productization.
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
+| @c src/plugins/policer/policer.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/srmpls/sr_mpls.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/pvti/pvti.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/ddos_filter/ddos_filter.api ||
+| ------- | ------- |
+| [7a341bcd1](https://github.com/fdio/vpp/commit/7a341bcd1) | ddos_filter: RFC 8955 FlowSpec filter for volumetric DDoS mitigation |
+
+| @c src/plugins/wireguard/wireguard.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/lb/lb_types.api ||
+| ------- | ------- |
+| [dd528ee79](https://github.com/fdio/vpp/commit/dd528ee79) | lb: add NAT6_NOPORT encap type |
+
+| @c src/plugins/lb/lb.api ||
+| ------- | ------- |
+| [dd528ee79](https://github.com/fdio/vpp/commit/dd528ee79) | lb: add NAT6_NOPORT encap type |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/npol/npol.api ||
+| ------- | ------- |
+| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
+
+| @c src/plugins/nat/nat64/nat64.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/nat/nat44-ei/nat44_ei.api ||
+| ------- | ------- |
+| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/nat/nat44-ed/nat44_ed.api ||
+| ------- | ------- |
+| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/nat/pnat/pnat.api ||
+| ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
+| [fbcea673e](https://github.com/fdio/vpp/commit/fbcea673e) | nat: declare the PNAT mask as an enum of flags |
+| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
+
 | @c src/plugins/pipe/pipe.api ||
 | ------- | ------- |
 | [54af11ea6](https://github.com/fdio/vpp/commit/54af11ea6) | pipe: move the pipe device to a plugin |
+
+| @c src/plugins/p2p-eth/p2p_ethernet.api ||
+| ------- | ------- |
+| [01fb5539f](https://github.com/fdio/vpp/commit/01fb5539f) | p2p-eth: move p2p ethernet to a plugin |
+
+| @c src/plugins/srv6-mobile/sr_mobile.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/nsim/nsim.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/l3xc/l3xc.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/npt66/npt66.api ||
+| ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
+
+| @c src/plugins/igmp/igmp.api ||
+| ------- | ------- |
+| [d232d49b1](https://github.com/fdio/vpp/commit/d232d49b1) | igmp: default igmp_dump to all interfaces |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/tracedump/graph.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/ioam/lib-pot/pot.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/ioam/udp-ping/udp_ping.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
 | @c src/plugins/dhcp/dhcp.api ||
 | ------- | ------- |
@@ -1012,76 +949,140 @@ please collaborate with the feature maintainer on their productization.
 | [9ee8e35f9](https://github.com/fdio/vpp/commit/9ee8e35f9) | ikev2: add RFC 7427 digital signature authentication |
 | [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
 
+| @c src/plugins/stn/stn.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/snort/snort.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/plugins/lldp/lldp.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
 | @c src/plugins/map/map.api ||
 | ------- | ------- |
 | [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/tracedump/graph.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/lb/lb.api ||
-| ------- | ------- |
-| [dd528ee79](https://github.com/fdio/vpp/commit/dd528ee79) | lb: add NAT6_NOPORT encap type |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/lb/lb_types.api ||
-| ------- | ------- |
-| [dd528ee79](https://github.com/fdio/vpp/commit/dd528ee79) | lb: add NAT6_NOPORT encap type |
 
 | @c src/plugins/bfd/bfd.api ||
 | ------- | ------- |
 | [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
 | [258bd72bc](https://github.com/fdio/vpp/commit/258bd72bc) | bfd: move to a plugin |
 
-| @c src/plugins/nat/pnat/pnat.api ||
-| ------- | ------- |
-| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
-| [fbcea673e](https://github.com/fdio/vpp/commit/fbcea673e) | nat: declare the PNAT mask as an enum of flags |
-| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
-
-| @c src/plugins/nat/nat44-ei/nat44_ei.api ||
-| ------- | ------- |
-| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/nat/nat44-ed/nat44_ed.api ||
-| ------- | ------- |
-| [20e713d01](https://github.com/fdio/vpp/commit/20e713d01) | api: format, size and byte order of messages using the descriptors |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/nat/nat64/nat64.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/ioam/udp-ping/udp_ping.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
-| @c src/plugins/ioam/lib-pot/pot.api ||
-| ------- | ------- |
-| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
-
 | @c src/plugins/vhost-user/vhost_user.api ||
 | ------- | ------- |
 | [2f7a00fdb](https://github.com/fdio/vpp/commit/2f7a00fdb) | vhost-user: move the plugin to plugins/vhost-user |
 
-| @c src/plugins/stn/stn.api ||
+| @c src/plugins/vrrp/vrrp.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
-| @c src/plugins/wireguard/wireguard.api ||
+| @c src/plugins/mss_clamp/mss_clamp.api ||
+| ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
+
+| @c src/plugins/mactime/mactime.api ||
+| ------- | ------- |
+| [2771eb9fa](https://github.com/fdio/vpp/commit/2771eb9fa) | vpp: build binary-api from API descriptors |
+| [9310c88eb](https://github.com/fdio/vpp/commit/9310c88eb) | mactime: write the time ranges as strings |
+| [46bd64c96](https://github.com/fdio/vpp/commit/46bd64c96) | mactime: upstream bugfixes |
+
+| @c src/plugins/urpf/urpf.api ||
 | ------- | ------- |
 | [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
-| @c src/vat2/test/vat2_test.api ||
+| @c src/vnet/ethernet/ethernet_types.api ||
 | ------- | ------- |
-| [cf66f49c2](https://github.com/fdio/vpp/commit/cf66f49c2) | api: write times of a week as strings |
+| [80b640f40](https://github.com/fdio/vpp/commit/80b640f40) | api: declare how types are written as strings |
 
-| @c src/vlibapi/memclnt.api ||
+| @c src/vnet/l2/l2.api ||
 | ------- | ------- |
-| [7df32af6a](https://github.com/fdio/vpp/commit/7df32af6a) | api: get the API of one request message |
-| [32877c914](https://github.com/fdio/vpp/commit/32877c914) | vlib: split vlibmemory between vlib and vlibapi |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/ipsec/ipsec.api ||
+| ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+| [00ecab4b1](https://github.com/fdio/vpp/commit/00ecab4b1) | crypto: make the async path dropless |
+
+| @c src/vnet/srv6/sr.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/qos/qos.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/mpls/mpls.api ||
+| ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/pg/pg.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/ip/ip.api ||
+| ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+| [9b852008f](https://github.com/fdio/vpp/commit/9b852008f) | ip6-nd: do not learn our own addresses |
+
+| @c src/vnet/ip/punt.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/ip/ip_types.api ||
+| ------- | ------- |
+| [80b640f40](https://github.com/fdio/vpp/commit/80b640f40) | api: declare how types are written as strings |
+
+| @c src/vnet/tcp/tcp.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/classify/classify.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/sfdp/sfdp.api ||
+| ------- | ------- |
+| [87923a8d7](https://github.com/fdio/vpp/commit/87923a8d7) | sfdp: per-tenant pre-filter for new sessions |
+| [7ca90c0c7](https://github.com/fdio/vpp/commit/7ca90c0c7) | sfdp: add sfdp status API |
+| [07f9966f0](https://github.com/fdio/vpp/commit/07f9966f0) | sfdp: add api sfdp_kill_session_batch |
+
+| @c src/vnet/sfdp/sfdp_types.api ||
+| ------- | ------- |
+| [87923a8d7](https://github.com/fdio/vpp/commit/87923a8d7) | sfdp: per-tenant pre-filter for new sessions |
+
+| @c src/vnet/bonding/bond.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/interface.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/ipfix-export/ipfix_export.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/session/session.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/arp/arp.api ||
+| ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
+
+| @c src/vnet/bier/bier.api ||
+| ------- | ------- |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
+
+| @c src/vnet/ip-neighbor/ip_neighbor.api ||
+| ------- | ------- |
+| [533399953](https://github.com/fdio/vpp/commit/533399953) | vppapigen: move the node counters from .api files to C |
+| [b93011f64](https://github.com/fdio/vpp/commit/b93011f64) | api: fix the descriptions of the fields in the comments |
 
 
