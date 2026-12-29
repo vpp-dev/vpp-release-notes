@@ -40,11 +40,11 @@ Andrew Yourtchenko ayourtch@gmail.com or @ayourtch on twitter
 
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1862 commits since the previous release, including 944 fixes.
+More than 1881 commits since the previous release, including 959 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Mon Dec 28 07:59:44 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Tue Dec 29 08:15:16 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -68,6 +68,7 @@ HIGHLIGHTS-PLACEHOLDER
   - Add rss ([69fa80e9f](https://github.com/fdio/vpp/commit/69fa80e9f))
   - Add tcp segmentation offload ([2f94b0ac8](https://github.com/fdio/vpp/commit/2f94b0ac8))
   - Configurable rss hash fields ([5e02ba132](https://github.com/fdio/vpp/commit/5e02ba132))
+  - Add I350 and I210 support ([d628c7126](https://github.com/fdio/vpp/commit/d628c7126))
 - Infrastructure Library
   - Add coherent physmem allocation ([f47fd843e](https://github.com/fdio/vpp/commit/f47fd843e))
   - Add styled\_text ([54661d7f6](https://github.com/fdio/vpp/commit/54661d7f6))
