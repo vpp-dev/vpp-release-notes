@@ -1,10 +1,10 @@
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1881 commits since the previous release, including 959 fixes.
+More than 1906 commits since the previous release, including 965 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Tue Dec 29 08:15:16 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Wed Dec 30 07:50:54 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -29,6 +29,8 @@ HIGHLIGHTS-PLACEHOLDER
   - Add tcp segmentation offload ([2f94b0ac8](https://github.com/fdio/vpp/commit/2f94b0ac8))
   - Configurable rss hash fields ([5e02ba132](https://github.com/fdio/vpp/commit/5e02ba132))
   - Add I350 and I210 support ([d628c7126](https://github.com/fdio/vpp/commit/d628c7126))
+- IXGE Device driver
+  - Add Intel 10G native driver ([fa9f16e61](https://github.com/fdio/vpp/commit/fa9f16e61))
 - Infrastructure Library
   - Add coherent physmem allocation ([f47fd843e](https://github.com/fdio/vpp/commit/f47fd843e))
   - Add styled\_text ([54661d7f6](https://github.com/fdio/vpp/commit/54661d7f6))
@@ -110,6 +112,8 @@ HIGHLIGHTS-PLACEHOLDER
     - Add reproducible variable-rate simulation ([977949112](https://github.com/fdio/vpp/commit/977949112))
   - OSPF
     - Add OSPFv2 plugin ([797f1b923](https://github.com/fdio/vpp/commit/797f1b923))
+  - QUIC protocol
+    - Expose wire stream IDs to applications ([73fa91dd4](https://github.com/fdio/vpp/commit/73fa91dd4))
   - RDMA (ibverb) driver
     - Configurable rss hash fields ([d2518f42e](https://github.com/fdio/vpp/commit/d2518f42e))
   - SPDK NVMe/TCP Target
@@ -181,6 +185,7 @@ HIGHLIGHTS-PLACEHOLDER
     - Report duplicate segments with dsack ([84e2d0ad6](https://github.com/fdio/vpp/commit/84e2d0ad6))
     - Add TCP-AO, TCP-MD5 and GTSM ([865f16555](https://github.com/fdio/vpp/commit/865f16555))
     - Set the DSCP of connections ([d92887cf5](https://github.com/fdio/vpp/commit/d92887cf5))
+    - Support deferred rx buffers in fifo ll ([175f9b622](https://github.com/fdio/vpp/commit/175f9b622))
   - UDP
     - Add S-BFD port 7784 to the UDP port lists ([480ce8d2f](https://github.com/fdio/vpp/commit/480ce8d2f))
   - VXLAN
