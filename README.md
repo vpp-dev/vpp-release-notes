@@ -40,11 +40,11 @@ Andrew Yourtchenko ayourtch@gmail.com or @ayourtch on twitter
 
 @page release_notes_2702 Release notes for VPP 27.02
 
-More than 1906 commits since the previous release, including 965 fixes.
+More than 1922 commits since the previous release, including 972 fixes.
 
 ## Release Highlights
 
-These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Wed Dec 30 07:50:54 UTC 2026.
+These are the *DRAFT* release notes for the upcoming VPP 27.02 release, generated as on Thu Dec 31 07:54:30 UTC 2026.
 
 HIGHLIGHTS-PLACEHOLDER
 
@@ -133,6 +133,8 @@ HIGHLIGHTS-PLACEHOLDER
     - Add TCP-AO to the TCP echo ([ea882e6e2](https://github.com/fdio/vpp/commit/ea882e6e2))
   - HSI
     - Time out idle tcp pairs ([cb7f8cefd](https://github.com/fdio/vpp/commit/cb7f8cefd))
+  - HTTP
+    - Add access logging ([5543ff579](https://github.com/fdio/vpp/commit/5543ff579))
   - IPIP
     - Allow ipip interfaces in YAML config ([4c872f8be](https://github.com/fdio/vpp/commit/4c872f8be))
   - IS-IS
